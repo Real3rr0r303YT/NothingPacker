@@ -75,6 +75,8 @@ data class PackageReport(
     /** Additional technical key/value pairs (not translated). */
     val extra: List<Pair<String, String>>,
     val warnings: Set<Warning>,
+    /** SHA-256 of the whole package file, to compare with the hash a download page publishes. */
+    val sha256: String? = null,
 ) {
     val displayName: String get() = appName?.takeIf { it.isNotBlank() } ?: identifier ?: fileName
 
