@@ -41,7 +41,7 @@ object PackageAnalyzer {
         } catch (e: ZipException) {
             throw UnsupportedPackageException("Not a ZIP archive")
         }
-        return zip.use {
+        val report = zip.use {
             when (detect(it)) {
                 PackageType.APK -> ApkAnalyzer.analyze(it, file, displayName)
                 PackageType.IPA -> IpaAnalyzer.analyze(it, file, displayName)
@@ -51,6 +51,7 @@ object PackageAnalyzer {
                 )
             }
         }
+        return report.copy(sha256 = runCatching { Checksums.sha256(file) }.getOrNull())
     }
 
     /** Raw icon bytes as stored in the package; IPA icons are converted from CgBI to standard PNG. */

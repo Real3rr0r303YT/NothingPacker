@@ -13,6 +13,7 @@ OLED black, dot-matrix typography, a red accent – and not a single byte leaves
 | **Metadata** | Binary `AndroidManifest.xml` decoded to readable XML; label & icon resolved via `resources.arsc` | `Info.plist` (binary or XML) decoded |
 | **Details** | package, version, min/target SDK, permissions, activities/services/receivers/providers, ABIs, signature scheme (v1 / v2+) | bundle id, version, minimum iOS, usage descriptions, URL schemes, app extensions, frameworks, CPU arch, FairPlay encryption |
 | **Files** | every entry, grouped: code, native libs, resources, assets, metadata, signature | executable, frameworks, resources (`.car`, `.nib`, `.lproj`), assets, signature |
+| **Checksum** | SHA-256 of the whole file, to compare with the hash on the download page | same |
 | **Icon** | highest-density PNG/WebP | Apple CgBI PNGs converted back to standard PNG |
 | **Extract** | choose categories → folder of your choice; manifest as readable XML + text report | same, `Info.plist` as XML |
 | **Re-package** | → **IPA structure**: `Payload/App.app/` with generated `Info.plist`, icon, assets, resources | → **APK structure**: generated `AndroidManifest.xml`, `strings.xml`, launcher icon, assets |
@@ -92,6 +93,7 @@ If NothingPacker helps you: [☕ Buy Me a Coffee](https://buymeacoffee.com/3rr0r
 Smartphone, im Nothing-OS-Look.
 
 - **Analyse:** Manifest bzw. Info.plist lesbar, Berechtigungen, Komponenten, Architekturen, Signatur, alle Dateien.
+- **Prüfsumme:** SHA-256 des Pakets im Überblick, zum Abgleich mit dem Hash der Download-Seite (lang drücken zum Kopieren).
 - **Entpacken:** Assets, Ressourcen, Metadaten und Icon in einen frei wählbaren Ordner.
 - **Umpacken (APK ⇄ IPA):** Struktur-Archiv für die jeweils andere Plattform mit erzeugten Metadaten,
   Icon, Assets und Ressourcen. Programmcode lässt sich technisch nicht zwischen Android und iOS übersetzen –

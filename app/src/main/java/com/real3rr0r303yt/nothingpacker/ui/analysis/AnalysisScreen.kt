@@ -384,6 +384,7 @@ private fun LazyListScope.overview(report: PackageReport) {
         )
         Column {
             rows.forEach { (label, value) -> KeyValue(stringResource(label), value) }
+            report.sha256?.let { KeyValue(stringResource(R.string.field_sha256), it, mono = true) }
             report.extra.forEach { (k, v) -> KeyValue(k, v, mono = true) }
             SectionLabel(stringResource(R.string.tab_files).uppercase())
             FileCategory.entries.forEach { c ->
