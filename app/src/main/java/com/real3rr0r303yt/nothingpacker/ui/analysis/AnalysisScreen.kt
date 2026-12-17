@@ -18,6 +18,7 @@
 
 package com.real3rr0r303yt.nothingpacker.ui.analysis
 
+import com.real3rr0r303yt.nothingpacker.core.analysis.PermissionRisk
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -416,10 +417,19 @@ private fun LazyListScope.permissions(report: PackageReport) {
         item(key = "perm_empty") { EmptyHint(stringResource(R.string.analysis_empty_permissions)) }
         return
     }
-    items(report.permissions, key = { "p_" + it.name }) { p ->
+    val sensitive = report.permissions.count { PermissionRisk.isSensitive(it.name) }
+    item(key = "perm_risk") {
+        Text(
+            pluralStringResource(R.plurals.analysis_sensitive, sensitive, sensitive),
+            style = MaterialTheme.typography.labelSmall,
+            color = if (sensitive > 0) NothingRed else NothingGrey,
+            modifier = Modifier.padding(vertical = 8.dp),
+        )
+    }
+    items(PermissionRisk.sortedByRisk(report.permissions) { it.name }, key = { "p_" + it.name }) { p ->
         Column(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                RedDot(size = 5.dp)
+                RedDot(size = 5.dp, color = if (PermissionRisk.isSensitive(p.name)) NothingRed else NothingGreyDim)
                 Spacer(Modifier.width(10.dp))
                 SelectionContainer {
                     Text(p.name, style = MaterialTheme.typography.labelMedium, color = NothingWhite)

@@ -24,6 +24,10 @@
 
     <!-- Analysis -->
     <string name="analysis_files">FILES</string>
+    <plurals name="analysis_sensitive">
+        <item quantity="one">%d sensitive permission (personal data or special access), listed first</item>
+        <item quantity="other">%d sensitive permissions (personal data or special access), listed first</item>
+    </plurals>
     <string name="analysis_permissions">PERMISSIONS</string>
     <string name="analysis_components">COMPONENTS</string>
     <string name="tab_overview">Overview</string>

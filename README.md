@@ -18,6 +18,9 @@ OLED black, dot-matrix typography, a red accent – and not a single byte leaves
 | **Extract** | choose categories → folder of your choice; manifest as readable XML + text report | same, `Info.plist` as XML |
 | **Re-package** | → **IPA structure**: `Payload/App.app/` with generated `Info.plist`, icon, assets, resources | → **APK structure**: generated `AndroidManifest.xml`, `strings.xml`, launcher icon, assets |
 
+Sensitive permissions (Android runtime permissions such as camera, location or SMS, special access
+such as overlays or accessibility, and every iOS privacy usage description) are marked red and listed first.
+
 Permissions are mapped between platforms where a counterpart exists
 (e.g. `android.permission.CAMERA` ⇄ `NSCameraUsageDescription`).
 

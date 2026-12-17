@@ -22,6 +22,10 @@
 
     <!-- Analyse -->
     <string name="analysis_files">DATEIEN</string>
+    <plurals name="analysis_sensitive">
+        <item quantity="one">%d sensibles Recht (persönliche Daten oder Sonderzugriff), oben aufgeführt</item>
+        <item quantity="other">%d sensible Rechte (persönliche Daten oder Sonderzugriff), oben aufgeführt</item>
+    </plurals>
     <string name="analysis_permissions">RECHTE</string>
     <string name="analysis_components">KOMPONENTEN</string>
     <string name="tab_overview">Übersicht</string>
